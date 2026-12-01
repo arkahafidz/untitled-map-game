@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b8qrs3ruohoqf"]
+
+[ext_resource type="Texture2D" uid="uid://dxy3tpkstwjtx" path="res://icon.svg" id="1_ewaw7"]
+[ext_resource type="Script" uid="uid://o8554rdmw7yu" path="res://tscn/area_2d.gd" id="1_qtm2r"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pll8k"]
+radius = 124.67959
+
+[node name="Node2D" type="Node2D" unique_id=252113145]
+
+[node name="Province_001" type="Area2D" parent="." unique_id=1281808354]
+script = ExtResource("1_qtm2r")
+
+[node name="Sprite2D" type="Sprite2D" parent="Province_001" unique_id=373852834]
+modulate = Color(0, 0, 1, 1)
+position = Vector2(114, 294)
+texture = ExtResource("1_ewaw7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Province_001" unique_id=501078910]
+position = Vector2(115, 294)
+shape = SubResource("CircleShape2D_pll8k")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1000012904]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1760484833]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "aaa"
+
+[connection signal="child_entered_tree" from="." to="Province_001" method="_on_node_2d_child_entered_tree"]
+[connection signal="input_event" from="Province_001" to="Province_001" method="_on_input_event"]
+[connection signal="mouse_entered" from="Province_001" to="Province_001" method="_on_mouse_entered"]
